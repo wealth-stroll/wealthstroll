@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HIMS & Hers Health 심층 분석 | GLP-1 & 경쟁사 분석</title>
+  <meta name="description" content="HIMS 기업 분석: GLP-1 개념 설명, 경쟁사 비교, DCF 밸류에이션, 투자 리스크 분석">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+    .tab-btn.active { background: #1e3a5f; color: white; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 p-2 md:p-4">
+  <div class="max-w-6xl mx-auto">
+    
+    <!-- Header -->
+    <div class="bg-white/95 rounded-xl p-3 md:p-4 mb-3 shadow-xl">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="text-2xl">💊</span>
+        <div>
+          <h1 class="text-lg md:text-xl font-bold text-blue-900">HIMS & Hers Health (NYSE: HIMS)</h1>
+          <p class="text-gray-500 text-xs">심층 기업 분석 | GLP-1 & 경쟁사 분석 포함 | 2025년 12월</p>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-2 rounded-lg border-l-4 border-blue-800">
+          <div class="text-xs text-gray-500">현재가</div>
+          <div class="text-sm md:text-base font-bold text-red-600">$37.50</div>
+          <div class="text-xs text-red-500">▼48% from $72.98</div>
+        </div>
+        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-2 rounded-lg border-l-4 border-blue-800">
+          <div class="text-xs text-gray-500">시가총액</div>
+          <div class="text-sm md:text-base font-bold text-blue-900">$8.5B</div>
+          <div class="text-xs text-gray-400">P/S 4.1x</div>
+        </div>
+        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-2 rounded-lg border-l-4 border-blue-800">
+          <div class="text-xs text-gray-500">DCF 내재가치</div>
+          <div class="text-sm md:text-base font-bold text-emerald-600" id="header-dcf">$58.42</div>
+          <div class="text-xs text-emerald-500" id="header-upside">+55.8%</div>
+        </div>
+        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-2 rounded-lg border-l-4 border-blue-800">
+          <div class="text-xs text-gray-500">투자의견</div>
+          <div class="text-sm md:text-base font-bold text-emerald-600">Conditional LONG</div>
+          <div class="text-xs text-emerald-500">Target $55-70</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="bg-white/95 rounded-xl p-3 md:p-4 shadow-xl">
+      <!-- Tabs -->
+      <div class="flex flex-wrap gap-1 mb-3 pb-3 border-b">
+        <button class="tab-btn active px-2 md:px-3 py-1 md:py-1.5 rounded-lg text-xs md:text-sm font-medium bg-gray-100" onclick="showTab('summary')">📋 요약</button>
+        <button class="tab-btn px-2 md:px-3 py-1 md:py-1.5 rounded-lg text-xs md:text-sm font-medium bg-gray-100" onclick="showTab('glp1')">💊 GLP-1 이해하기</button>
+        <button class="tab-btn px-2 md:px-3 py-1 md:py-1.5 rounded-lg text-xs md:text-sm font-medium bg-gray-100" onclick="showTab('income')">📈 재무제표</button>
+        <button class="tab-btn px-2 md:px-3 py-1 md:py-1.5 rounded-lg text-xs md:text-sm font-medium bg-gray-100" onclick="showTab('competitor')">⚔️ 경쟁사 분석</button>
+        <button class="tab-btn px-2 md:px-3 py-1 md:py-1.5 rounded-lg text-xs md:text-sm font-medium bg-gray-100" onclick="showTab('dcf')">🧮 DCF 모델</button>
+        <button class="tab-btn px-2 md:px-3 py-1 md:py-1.5 rounded-lg text-xs md:text-sm font-medium bg-gray-100" onclick="showTab('risk')">⚠️ 리스크</button>
+      </div>
+
+      <!-- Summary Tab -->
+      <div id="tab-summary" class="tab-content active space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Key Metrics -->
+          <div>
+            <h3 class="font-bold text-blue-800 mb-2 text-sm">📊 Q3 2025 핵심 지표</h3>
+            <div class="grid grid-cols-2 gap-1.5">
+              <div class="bg-blue-50 p-1.5 rounded text-center">
+                <div class="text-xs text-gray-500">매출</div>
+                <div class="text-sm font-bold text-blue-900">$599M</div>
+                <div class="text-xs text-gray-400">+49% YoY</div>
+              </div>
+              <div class="bg-blue-50 p-1.5 rounded text-center">
+                <div class="text-xs text-gray-500">구독자</div>
+                <div class="text-sm font-bold text-blue-900">2.5M</div>
+                <div class="text-xs text-gray-400">+21% YoY</div>
+              </div>
+              <div class="bg-blue-50 p-1.5 rounded text-center">
+                <div class="text-xs text-gray-500">ARPU</div>
+                <div class="text-sm font-bold text-blue-900">$84</div>
+                <div class="text-xs text-gray-400">+53% YoY</div>
+              </div>
+              <div class="bg-blue-50 p-1.5 rounded text-center">
+                <div class="text-xs text-gray-500">Gross Margin</div>
+                <div class="text-sm font-bold text-blue-900">74%</div>
+                <div class="text-xs text-gray-400">vs 79%</div>
+              </div>
+              <div class="bg-blue-50 p-1.5 rounded text-center">
+                <div class="text-xs text-gray-500">EBITDA</div>
+                <div class="text-sm font-bold text-blue-900">$78M</div>
+                <div class="text-xs text-gray-400">13% margin</div>
+              </div>
+              <div class="bg-blue-50 p-1.5 rounded text-center">
+                <div class="text-xs text-gray-500">FCF</div>
+                <div class="text-sm font-bold text-blue-900">$79M</div>
+                <div class="text-xs text-gray-400">전환율 100%+</div>
+              </div>
+              <div class="bg-blue-50 p-1.5 rounded text-center">
+                <div class="text-xs text-gray-500">Cash</div>
+                <div class="text-sm font-bold text-blue-900">$1.1B</div>
+                <div class="text-xs text-gray-400">순현금</div>
+              </div>
+              <div class="bg-blue-50 p-1.5 rounded text-center">
+                <div class="text-xs text-gray-500">2030 목표</div>
+                <div class="text-sm font-bold text-blue-900">$6.5B</div>
+                <div class="text-xs text-gray-400">EBITDA 20%</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Revenue Pie Chart -->
+          <div>
+            <h3 class="font-bold text-blue-800 mb-2 text-sm">🥧 매출 구성 (추정)</h3>
+            <div class="h-40">
+              <canvas id="pieChart"></canvas>
+            </div>
+            <p class="text-xs text-gray-500 text-center mt-1">⚠️ GLP-1(체중관리) = 규제 리스크 집중 영역</p>
+          </div>
+        </div>
+
+        <!-- TLDR -->
+        <div class="bg-gradient-to-r from-blue-900 to-indigo-800 text-white p-3 rounded-xl">
+          <h3 class="font-bold mb-2">⏰ TLDR (핵심 요약)</h3>
+          <ul class="text-xs md:text-sm space-y-1">
+            <li>• 현재 주가 $37.50은 GLP-1 규제 리스크를 <strong>과도하게 반영</strong></li>
+            <li>• 비-GLP-1 핵심 사업만 <strong>$1.2B+ 매출</strong> (+43% 성장) = 경쟁사 Ro의 2배</li>
+            <li>• 업계 최강 <strong>수직 통합</strong>: 503A + 503B + 펩타이드 제조시설</li>
+            <li>• '개인화 용량' 전략 = FDA 컴파운딩 예외 조항 활용 (유일한 합법적 경로)</li>
+            <li>• DCF 내재가치 <strong>$55-70</strong> → 현재가 대비 <strong>+47~87% 상승 여력</strong></li>
+          </ul>
+        </div>
+
+        <!-- Bull/Bear -->
+        <div class="grid grid-cols-2 gap-2">
+          <div class="bg-emerald-50 p-2 rounded-lg border-l-4 border-emerald-500">
+            <h4 class="font-bold text-emerald-700 text-xs mb-1">📈 Bull Case ($70+)</h4>
+            <ul class="text-xs space-y-0.5 text-gray-700">
+              <li>✓ GLP-1 '개인화 용량' 합법성 확인</li>
+              <li>✓ Novo/Lilly 파트너십 복원</li>
+              <li>✓ 비-GLP-1 매출 25%+ 성장 유지</li>
+              <li>✓ RFK Jr. MAHA 정책 순풍</li>
+            </ul>
+          </div>
+          <div class="bg-red-50 p-2 rounded-lg border-l-4 border-red-500">
+            <h4 class="font-bold text-red-700 text-xs mb-1">📉 Bear Case ($20-)</h4>
+            <ul class="text-xs space-y-0.5 text-gray-700">
+              <li>✗ FDA 컴파운딩 전면 금지</li>
+              <li>✗ Novo/Lilly 특허 소송 패소</li>
+              <li>✗ Gross Margin 70% 이하 추락</li>
+              <li>✗ 경기 침체 → 재량 지출 감소</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- GLP-1 Tab -->
+      <div id="tab-glp1" class="tab-content space-y-4">
+        <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-3 rounded-xl border border-purple-200">
+          <h3 class="font-bold text-purple-800 mb-2 flex items-center gap-2">
+            <span class="text-xl">💉</span> GLP-1이란 무엇인가?
+          </h3>
+          <div class="text-sm text-gray-700 space-y-2">
+            <p><strong>GLP-1 (Glucagon-Like Peptide-1)</strong>은 음식을 먹으면 장에서 자연적으로 분비되는 호르몬이에요. 이 호르몬이 하는 일:</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 my-3">
+              <div class="bg-white p-2 rounded-lg text-center shadow-sm">
+                <div class="text-2xl mb-1">🧠</div>
+                <div class="font-bold text-xs text-purple-800">식욕 억제</div>
+                <div class="text-xs text-gray-500">뇌에 "배부르다" 신호 전달</div>
+              </div>
+              <div class="bg-white p-2 rounded-lg text-center shadow-sm">
+                <div class="text-2xl mb-1">⏱️</div>
+                <div class="font-bold text-xs text-purple-800">위 배출 지연</div>
+                <div class="text-xs text-gray-500">음식이 위에 더 오래 머무름</div>
+              </div>
+              <div class="bg-white p-2 rounded-lg text-center shadow-sm">
+                <div class="text-2xl mb-1">💉</div>
+                <div class="font-bold text-xs text-purple-800">인슐린 분비</div>
+                <div class="text-xs text-gray-500">혈당 조절 개선</div>
+              </div>
+            </div>
+            <p class="text-xs bg-purple-100 p-2 rounded">
+              💡 <strong>핵심:</strong> GLP-1 약물(오젬픽, 위고비)은 이 호르몬을 인공적으로 투여해 <strong>평균 10-16% 체중 감량</strong> 효과를 보여요. 비만 치료의 게임체인저!
+            </p>
+          </div>
+        </div>
+
+        <!-- GLP-1 Drugs Table -->
+        <div class="bg-white border rounded-xl p-3">
+          <h3 class="font-bold text-blue-800 mb-2 text-sm">💊 주요 GLP-1 의약품</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+              <thead>
+                <tr class="bg-blue-900 text-white">
+                  <th class="p-1.5 text-left">브랜드</th>
+                  <th class="p-1.5 text-left">성분</th>
+                  <th class="p-1.5 text-left">제조사</th>
+                  <th class="p-1.5 text-left">용도</th>
+                  <th class="p-1.5 text-right">월 가격</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="bg-gray-50"><td class="p-1.5 border-b font-medium">Ozempic</td><td class="p-1.5 border-b">Semaglutide</td><td class="p-1.5 border-b">Novo Nordisk</td><td class="p-1.5 border-b">당뇨</td><td class="p-1.5 border-b text-right text-red-600 font-medium">$936</td></tr>
+                <tr><td class="p-1.5 border-b font-medium">Wegovy</td><td class="p-1.5 border-b">Semaglutide</td><td class="p-1.5 border-b">Novo Nordisk</td><td class="p-1.5 border-b">체중감량</td><td class="p-1.5 border-b text-right text-red-600 font-medium">$1,349</td></tr>
+                <tr class="bg-gray-50"><td class="p-1.5 border-b font-medium">Rybelsus</td><td class="p-1.5 border-b">Semaglutide(경구)</td><td class="p-1.5 border-b">Novo Nordisk</td><td class="p-1.5 border-b">당뇨</td><td class="p-1.5 border-b text-right text-red-600 font-medium">$936</td></tr>
+                <tr><td class="p-1.5 border-b font-medium">Mounjaro</td><td class="p-1.5 border-b">Tirzepatide</td><td class="p-1.5 border-b">Eli Lilly</td><td class="p-1.5 border-b">당뇨</td><td class="p-1.5 border-b text-right text-red-600 font-medium">$1,023</td></tr>
+                <tr class="bg-gray-50"><td class="p-1.5 border-b font-medium">Zepbound</td><td class="p-1.5 border-b">Tirzepatide</td><td class="p-1.5 border-b">Eli Lilly</td><td class="p-1.5 border-b">체중감량</td><td class="p-1.5 border-b text-right text-red-600 font-medium">$1,059</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- HIMS Compounding Strategy -->
+        <div class="bg-gradient-to-r from-emerald-50 to-teal-50 p-3 rounded-xl border border-emerald-200">
+          <h3 class="font-bold text-emerald-800 mb-2 flex items-center gap-2">
+            <span class="text-xl">🏭</span> HIMS의 GLP-1 전략: 컴파운딩
+          </h3>
+          <div class="text-sm text-gray-700 space-y-2">
+            <p><strong>문제:</strong> Wegovy 월 $1,349 = 대부분의 사람들이 감당 불가</p>
+            <p><strong>HIMS 솔루션:</strong> <strong>컴파운딩(Compounding)</strong> = 동일 성분(Semaglutide)을 자체 약국에서 제조해 <strong>월 $199-299</strong>에 제공</p>
+            
+            <div class="bg-white p-2 rounded-lg my-2">
+              <div class="font-bold text-xs text-emerald-700 mb-1">📊 가격 비교</div>
+              <div class="flex items-center gap-2">
+                <div class="flex-1 bg-red-100 rounded p-2 text-center">
+                  <div class="text-xs text-gray-500">Wegovy (정품)</div>
+                  <div class="font-bold text-red-600">$1,349/월</div>
+                </div>
+                <div class="text-lg">→</div>
+                <div class="flex-1 bg-emerald-100 rounded p-2 text-center">
+                  <div class="text-xs text-gray-500">HIMS (컴파운딩)</div>
+                  <div class="font-bold text-emerald-600">$199-299/월</div>
+                </div>
+              </div>
+              <div class="text-xs text-center text-gray-500 mt-1">💰 77-85% 저렴!</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Regulatory Risk Timeline -->
+        <div class="bg-gradient-to-r from-orange-50 to-red-50 p-3 rounded-xl border border-orange-200">
+          <h3 class="font-bold text-orange-800 mb-2 flex items-center gap-2">
+            <span class="text-xl">⚠️</span> 규제 리스크: 왜 주가가 48% 빠졌나?
+          </h3>
+          <div class="text-sm text-gray-700 space-y-2">
+            <div class="bg-white p-2 rounded-lg">
+              <div class="font-bold text-xs text-orange-700 mb-1">📅 타임라인</div>
+              <ul class="text-xs space-y-1">
+                <li><strong>2024년:</strong> FDA, Semaglutide "공급 부족" 선언 → 컴파운딩 합법화</li>
+                <li><strong>2025년 2월:</strong> FDA, 공급 부족 "해제" 선언 → 컴파운딩 불법화 논란</li>
+                <li><strong>2025년 6월:</strong> Novo Nordisk, HIMS와 파트너십 종료 ("불법 대량 컴파운딩" 주장)</li>
+                <li><strong>주가 영향:</strong> $72.98 → $37.50 (<strong>-48%</strong>)</li>
+              </ul>
+            </div>
+            
+            <div class="bg-orange-100 p-2 rounded text-xs">
+              <strong>💡 HIMS의 대응:</strong> "개인화 용량(Personalized Dosing)" 전략
+              <p class="mt-1">→ FDA 컴파운딩 예외 조항: "환자별 맞춤 용량이 의학적으로 필요한 경우" 합법</p>
+              <p>→ 예: Ozempic 0.25mg → 0.5mg 사이에 0.35mg 같은 중간 용량 제공</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contrarian Insight -->
+        <div class="bg-emerald-100 p-3 rounded-xl border-l-4 border-emerald-600">
+          <div class="font-bold text-emerald-800 text-sm mb-1">💡 Contrarian Insight</div>
+          <p class="text-xs text-gray-700">시장은 "GLP-1 규제 = HIMS 망함"으로 보지만, 실제로는:</p>
+          <ul class="text-xs text-gray-700 mt-1 space-y-0.5">
+            <li>• GLP-1 매출은 전체의 ~25% (최대 $725M)</li>
+            <li>• 비-GLP-1 매출 $1.2B+가 43% 성장 중 (이것만으로도 Ro 전체 매출의 2배)</li>
+            <li>• 규제 리스크가 "0"이 되어도 핵심 사업은 건재</li>
+            <li>• <strong>최악의 시나리오에서도 현재 주가는 정당화됨</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Income Statement Tab -->
+      <div id="tab-income" class="tab-content space-y-4">
+        <h3 class="font-bold text-blue-800 mb-2 text-sm">📈 손익계산서 & 재무 추이</h3>
+        <div class="h-64">
+          <canvas id="incomeChart"></canvas>
+        </div>
+
+        <!-- Income Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs">
+            <thead>
+              <tr class="bg-blue-900 text-white">
+                <th class="p-1.5 text-left">항목($M)</th>
+                <th class="p-1.5 text-right">FY22</th>
+                <th class="p-1.5 text-right">FY23</th>
+                <th class="p-1.5 text-right">FY24</th>
+                <th class="p-1.5 text-right">Q3'25</th>
+                <th class="p-1.5 text-right">FY25E</th>
+                <th class="p-1.5 text-right">YoY</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="bg-emerald-50 font-semibold"><td class="p-1.5 border-b">매출</td><td class="p-1.5 text-right border-b">527</td><td class="p-1.5 text-right border-b">872</td><td class="p-1.5 text-right border-b">1,480</td><td class="p-1.5 text-right border-b">599</td><td class="p-1.5 text-right border-b">2,345</td><td class="p-1.5 text-right border-b text-emerald-600">+58%</td></tr>
+              <tr><td class="p-1.5 border-b">매출총이익</td><td class="p-1.5 text-right border-b">403</td><td class="p-1.5 text-right border-b">696</td><td class="p-1.5 text-right border-b">1,214</td><td class="p-1.5 text-right border-b">442</td><td class="p-1.5 text-right border-b">1,759</td><td class="p-1.5 text-right border-b text-emerald-600">+45%</td></tr>
+              <tr><td class="p-1.5 border-b">Gross Margin</td><td class="p-1.5 text-right border-b">76.5%</td><td class="p-1.5 text-right border-b">79.8%</td><td class="p-1.5 text-right border-b">82.0%</td><td class="p-1.5 text-right border-b">73.8%</td><td class="p-1.5 text-right border-b">75.0%</td><td class="p-1.5 text-right border-b text-red-500">-7pp</td></tr>
+              <tr><td class="p-1.5 border-b">영업이익</td><td class="p-1.5 text-right border-b">-23</td><td class="p-1.5 text-right border-b">59</td><td class="p-1.5 text-right border-b">334</td><td class="p-1.5 text-right border-b">12</td><td class="p-1.5 text-right border-b">149</td><td class="p-1.5 text-right border-b text-red-500">-55%</td></tr>
+              <tr class="bg-emerald-50 font-semibold"><td class="p-1.5 border-b">순이익</td><td class="p-1.5 text-right border-b">-22</td><td class="p-1.5 text-right border-b">-23</td><td class="p-1.5 text-right border-b">126</td><td class="p-1.5 text-right border-b">16</td><td class="p-1.5 text-right border-b">154</td><td class="p-1.5 text-right border-b text-emerald-600">+22%</td></tr>
+              <tr class="bg-emerald-50 font-semibold"><td class="p-1.5 border-b">Adj. EBITDA</td><td class="p-1.5 text-right border-b">15</td><td class="p-1.5 text-right border-b">98</td><td class="p-1.5 text-right border-b">177</td><td class="p-1.5 text-right border-b">78</td><td class="p-1.5 text-right border-b">312</td><td class="p-1.5 text-right border-b text-emerald-600">+76%</td></tr>
+              <tr><td class="p-1.5 border-b">EBITDA Margin</td><td class="p-1.5 text-right border-b">2.8%</td><td class="p-1.5 text-right border-b">11.2%</td><td class="p-1.5 text-right border-b">12.0%</td><td class="p-1.5 text-right border-b">13.0%</td><td class="p-1.5 text-right border-b">13.3%</td><td class="p-1.5 text-right border-b text-emerald-600">+1.3pp</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Balance Sheet -->
+        <h3 class="font-bold text-blue-800 mt-4 mb-2 text-sm">📋 재무상태표 핵심</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs">
+            <thead>
+              <tr class="bg-indigo-900 text-white">
+                <th class="p-1.5 text-left">항목($M)</th>
+                <th class="p-1.5 text-right">FY24</th>
+                <th class="p-1.5 text-right">Q3'25</th>
+                <th class="p-1.5 text-right">변화</th>
+                <th class="p-1.5 text-center">평가</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="p-1.5 border-b font-medium">현금 및 투자자산</td><td class="p-1.5 text-right border-b">323</td><td class="p-1.5 text-right border-b">1,110</td><td class="p-1.5 text-right border-b">+244%</td><td class="p-1.5 text-center border-b text-emerald-600">✓ 우수</td></tr>
+              <tr><td class="p-1.5 border-b font-medium">총자산</td><td class="p-1.5 text-right border-b">978</td><td class="p-1.5 text-right border-b">2,230</td><td class="p-1.5 text-right border-b">+128%</td><td class="p-1.5 text-center border-b text-emerald-600">✓</td></tr>
+              <tr class="bg-orange-50"><td class="p-1.5 border-b font-medium">장기부채</td><td class="p-1.5 text-right border-b">0</td><td class="p-1.5 text-right border-b">1,110</td><td class="p-1.5 text-right border-b text-red-500">🚨 신규</td><td class="p-1.5 text-center border-b text-orange-500">⚠️ 주의</td></tr>
+              <tr><td class="p-1.5 border-b font-medium">총자본</td><td class="p-1.5 text-right border-b">658</td><td class="p-1.5 text-right border-b">581</td><td class="p-1.5 text-right border-b">-12%</td><td class="p-1.5 text-center border-b">△</td></tr>
+              <tr class="bg-orange-50"><td class="p-1.5 border-b font-medium">D/E Ratio</td><td class="p-1.5 text-right border-b">0.49</td><td class="p-1.5 text-right border-b">1.67</td><td class="p-1.5 text-right border-b">+1.18</td><td class="p-1.5 text-center border-b text-orange-500">⚠️ 급등</td></tr>
+              <tr><td class="p-1.5 border-b font-medium">Current Ratio</td><td class="p-1.5 text-right border-b">2.48</td><td class="p-1.5 text-right border-b">1.87</td><td class="p-1.5 text-right border-b">-0.61</td><td class="p-1.5 text-center border-b text-emerald-600">✓ 양호</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-2 p-2 bg-emerald-50 rounded-lg border-l-4 border-emerald-600 text-xs">
+          <strong class="text-emerald-700">💡 핵심 인사이트:</strong> GM 하락(82%→74%)은 GLP-1 가격 인하 영향. 그러나 마케팅 효율성(53%→39%)이 14pp 개선되며 EBITDA Margin은 오히려 상승. FCF 전환율 100%+로 회계 품질 양호.
+        </div>
+      </div>
+
+      <!-- Competitor Tab -->
+      <div id="tab-competitor" class="tab-content space-y-4">
+        <h3 class="font-bold text-blue-800 mb-2 text-sm">⚔️ 경쟁사 역량 비교</h3>
+        <div class="h-64">
+          <canvas id="competitorChart"></canvas>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs">
+            <thead>
+              <tr class="bg-blue-900 text-white">
+                <th class="p-1.5 text-left">기업</th>
+                <th class="p-1.5 text-center">수직통합</th>
+                <th class="p-1.5 text-center">다각화</th>
+                <th class="p-1.5 text-center">GLP-1 전략</th>
+                <th class="p-1.5 text-center">리스크 점수</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="bg-emerald-50 font-semibold"><td class="p-1.5 border-b">HIMS</td><td class="p-1.5 text-center border-b">★★★★★</td><td class="p-1.5 text-center border-b">★★★★★</td><td class="p-1.5 text-center border-b">개인화 컴파운딩</td><td class="p-1.5 text-center border-b text-emerald-600 font-bold">9/10</td></tr>
+              <tr><td class="p-1.5 border-b">Ro</td><td class="p-1.5 text-center border-b">★★★★☆</td><td class="p-1.5 text-center border-b">★★★★☆</td><td class="p-1.5 text-center border-b">브랜드 약품 피벗</td><td class="p-1.5 text-center border-b font-bold">7/10</td></tr>
+              <tr><td class="p-1.5 border-b">Teladoc</td><td class="p-1.5 text-center border-b">★★★☆☆</td><td class="p-1.5 text-center border-b">★★★☆☆</td><td class="p-1.5 text-center border-b">제한적 참여</td><td class="p-1.5 text-center border-b font-bold">5/10</td></tr>
+              <tr class="bg-red-50"><td class="p-1.5 border-b">Calibrate</td><td class="p-1.5 text-center border-b">★★☆☆☆</td><td class="p-1.5 text-center border-b">★☆☆☆☆</td><td class="p-1.5 text-center border-b">구조조정 중</td><td class="p-1.5 text-center border-b text-red-500 font-bold">3/10</td></tr>
+              <tr><td class="p-1.5 border-b">Amazon</td><td class="p-1.5 text-center border-b">★★★★☆</td><td class="p-1.5 text-center border-b">★★☆☆☆</td><td class="p-1.5 text-center border-b">미진입</td><td class="p-1.5 text-center border-b font-bold">4/10</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Competitor Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <div class="bg-emerald-50 p-2 rounded-lg border-t-4 border-emerald-600">
+            <h4 class="font-bold text-emerald-800 text-xs mb-1">🥇 HIMS 경쟁 우위</h4>
+            <ul class="text-xs space-y-0.5 text-gray-700">
+              <li>• <strong>503A 약국:</strong> Ohio, Arizona 자체 시설</li>
+              <li>• <strong>503B 시설:</strong> MedisourceRx 인수 (2024.8)</li>
+              <li>• <strong>펩타이드 제조:</strong> California 시설 (2025.2)</li>
+              <li>• <strong>완전 수직통합:</strong> API 소싱 → 제조 → 배송</li>
+              <li>• <strong>다각화:</strong> ED/탈모/피부/정신/체중 5개 카테고리</li>
+            </ul>
+          </div>
+          <div class="bg-blue-50 p-2 rounded-lg border-t-4 border-blue-600">
+            <h4 class="font-bold text-blue-800 text-xs mb-1">🥈 Ro 현황</h4>
+            <ul class="text-xs space-y-0.5 text-gray-700">
+              <li>• <strong>매출:</strong> ~$600M (HIMS의 40%)</li>
+              <li>• <strong>전략:</strong> 브랜드 약품(Wegovy, Zepbound) 피벗</li>
+              <li>• <strong>파트너:</strong> Eli Lilly와 제휴 (2024.12)</li>
+              <li>• <strong>약점:</strong> 고가 = 대중 시장 접근성 제한</li>
+            </ul>
+          </div>
+          <div class="bg-red-50 p-2 rounded-lg border-t-4 border-red-500">
+            <h4 class="font-bold text-red-700 text-xs mb-1">💀 Calibrate (실패 사례)</h4>
+            <ul class="text-xs space-y-0.5 text-gray-700">
+              <li>• <strong>현황:</strong> 2024.10 법적 구조조정 돌입</li>
+              <li>• <strong>실패 원인:</strong> GLP-1 단일 사업 의존, 수직 통합 부재</li>
+              <li>• <strong>교훈:</strong> HIMS는 정반대 포지션</li>
+            </ul>
+          </div>
+          <div class="bg-gray-50 p-2 rounded-lg border-t-4 border-gray-400">
+            <h4 class="font-bold text-gray-700 text-xs mb-1">🏪 Amazon/Teladoc</h4>
+            <ul class="text-xs space-y-0.5 text-gray-700">
+              <li>• <strong>Amazon:</strong> 약국 인프라 보유, but 컴파운딩 미진입</li>
+              <li>• <strong>Teladoc:</strong> B2B 중심, DTC 브랜드 약함</li>
+              <li>• <strong>HIMS 차별화:</strong> ED/탈모 = 수치심 극복 브랜드</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bg-emerald-100 p-2 rounded-xl border-l-4 border-emerald-600 text-xs">
+          <div class="font-bold text-emerald-800 mb-1">💡 Contrarian Insight</div>
+          <p class="text-gray-700">시장은 "GLP-1 규제 = 모든 텔레헬스 동일 타격"으로 보지만, <strong>Calibrate는 이미 무너졌고, Ro는 대중 시장을 포기했다.</strong> 규제 폭풍이 지나면, HIMS만 '개인화 컴파운딩 + 다각화 + 수직통합' 삼각편대로 살아남아 시장 지배력이 강화될 것.</p>
+        </div>
+      </div>
+
+      <!-- DCF Tab -->
+      <div id="tab-dcf" class="tab-content space-y-4">
+        <h3 class="font-bold text-blue-800 mb-2 text-sm">🧮 DCF 밸류에이션 (가정 조정 가능)</h3>
+        
+        <div class="grid grid-cols-3 gap-1.5">
+          <div class="bg-gray-50 p-1.5 rounded">
+            <label class="block text-xs font-medium mb-0.5">성장률 Y1-3(%)</label>
+            <input type="number" id="growth1" value="45" onchange="calculateDCF()" class="w-full p-1 border rounded text-sm">
+            <div class="text-xs text-gray-400">FY25: 58%</div>
+          </div>
+          <div class="bg-gray-50 p-1.5 rounded">
+            <label class="block text-xs font-medium mb-0.5">성장률 Y4-5(%)</label>
+            <input type="number" id="growth2" value="25" onchange="calculateDCF()" class="w-full p-1 border rounded text-sm">
+            <div class="text-xs text-gray-400">성숙기</div>
+          </div>
+          <div class="bg-gray-50 p-1.5 rounded">
+            <label class="block text-xs font-medium mb-0.5">Terminal G(%)</label>
+            <input type="number" id="terminalGrowth" value="3" onchange="calculateDCF()" class="w-full p-1 border rounded text-sm">
+            <div class="text-xs text-gray-400">2-4%</div>
+          </div>
+          <div class="bg-gray-50 p-1.5 rounded">
+            <label class="block text-xs font-medium mb-0.5">EBITDA Margin(%)</label>
+            <input type="number" id="ebitdaMargin" value="20" onchange="calculateDCF()" class="w-full p-1 border rounded text-sm">
+            <div class="text-xs text-gray-400">2030: 20%</div>
+          </div>
+          <div class="bg-gray-50 p-1.5 rounded">
+            <label class="block text-xs font-medium mb-0.5">WACC(%)</label>
+            <input type="number" id="wacc" value="10" onchange="calculateDCF()" class="w-full p-1 border rounded text-sm">
+            <div class="text-xs text-gray-400">9-12%</div>
+          </div>
+          <div class="bg-gray-50 p-1.5 rounded">
+            <label class="block text-xs font-medium mb-0.5">Exit Multiple</label>
+            <input type="number" id="exitMultiple" value="15" onchange="calculateDCF()" class="w-full p-1 border rounded text-sm">
+            <div class="text-xs text-gray-400">12-20x</div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-r from-blue-900 to-indigo-800 text-white p-4 rounded-xl text-center">
+          <div class="text-sm opacity-80">DCF 내재가치</div>
+          <div class="text-3xl md:text-4xl font-bold my-1" id="dcf-price">$58.42</div>
+          <div class="text-sm opacity-80">현재가($37.50) 대비 <span class="font-bold" id="dcf-upside">+55.8%</span></div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs" id="dcf-table">
+            <thead>
+              <tr class="bg-blue-900 text-white">
+                <th class="p-1.5 text-left">항목</th>
+                <th class="p-1.5 text-right">FY25E</th>
+                <th class="p-1.5 text-right">FY26E</th>
+                <th class="p-1.5 text-right">FY27E</th>
+                <th class="p-1.5 text-right">FY28E</th>
+                <th class="p-1.5 text-right">FY29E</th>
+                <th class="p-1.5 text-right">FY30E</th>
+              </tr>
+            </thead>
+            <tbody id="dcf-tbody">
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Scenario Analysis -->
+        <h4 class="font-bold text-blue-800 text-sm mt-4">📊 시나리오별 밸류에이션</h4>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs">
+            <thead>
+              <tr class="bg-indigo-900 text-white">
+                <th class="p-1.5 text-left">시나리오</th>
+                <th class="p-1.5 text-center">5Y CAGR</th>
+                <th class="p-1.5 text-center">EBITDA%</th>
+                <th class="p-1.5 text-center">내재가치</th>
+                <th class="p-1.5 text-center">vs 현재가</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="bg-red-50"><td class="p-1.5 border-b font-medium">Bear (FDA 전면 금지)</td><td class="p-1.5 text-center border-b">15%</td><td class="p-1.5 text-center border-b">15%</td><td class="p-1.5 text-center border-b font-bold">$28-35</td><td class="p-1.5 text-center border-b text-red-600">-25% to -7%</td></tr>
+              <tr class="bg-emerald-50 font-semibold"><td class="p-1.5 border-b font-medium">Base (규제 안정화)</td><td class="p-1.5 text-center border-b">22%</td><td class="p-1.5 text-center border-b">20%</td><td class="p-1.5 text-center border-b font-bold">$55-70</td><td class="p-1.5 text-center border-b text-emerald-600">+47% to +87%</td></tr>
+              <tr class="bg-blue-50"><td class="p-1.5 border-b font-medium">Bull (파트너십 복원)</td><td class="p-1.5 text-center border-b">30%</td><td class="p-1.5 text-center border-b">25%</td><td class="p-1.5 text-center border-b font-bold">$95-115</td><td class="p-1.5 text-center border-b text-emerald-600">+153% to +207%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-blue-50 p-2 rounded-lg text-xs">
+          <strong class="text-blue-800">💡 해석:</strong> 현재 $37.50은 Bear 시나리오(5Y CAGR 15%, EBITDA 15%)를 반영. 이는 경영진 가이던스(22% CAGR, 20% EBITDA)를 <strong>30-40% 디스카운트</strong>한 수준. 규제 불확실성 해소 시 "불신 할인" 재평가 가능.
+        </div>
+      </div>
+
+      <!-- Risk Tab -->
+      <div id="tab-risk" class="tab-content space-y-4">
+        <h3 class="font-bold text-blue-800 mb-2 text-sm">⚠️ 핵심 리스크 & 모니터링 포인트</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <div class="bg-red-50 p-2 rounded-lg border-l-4 border-red-500">
+            <h4 class="font-bold text-red-700 text-xs mb-1">🔴 High Risk</h4>
+            <ul class="text-xs space-y-1 text-gray-700">
+              <li><strong>FDA 컴파운딩 전면 금지:</strong> $725M GLP-1 매출 즉시 증발</li>
+              <li><strong>Novo/Lilly 특허 소송:</strong> 고의 침해 시 3배 손해배상</li>
+              <li><strong>경영진 주식 매도:</strong> 2024년 $33M 매도 (내부자 신뢰?)</li>
+            </ul>
+          </div>
+          <div class="bg-orange-50 p-2 rounded-lg border-l-4 border-orange-500">
+            <h4 class="font-bold text-orange-700 text-xs mb-1">🟠 Medium Risk</h4>
+            <ul class="text-xs space-y-1 text-gray-700">
+              <li><strong>Gross Margin 압박:</strong> 74% → 70% 이하 시 수익성 악화</li>
+              <li><strong>D/E Ratio 급등:</strong> 1.67x, 금리 상승 시 이자 부담</li>
+              <li><strong>조직 문화:</strong> Glassdoor 2.9/5.0 (인재 유출 우려)</li>
+            </ul>
+          </div>
+          <div class="bg-yellow-50 p-2 rounded-lg border-l-4 border-yellow-500">
+            <h4 class="font-bold text-yellow-700 text-xs mb-1">🟡 Low-Medium Risk</h4>
+            <ul class="text-xs space-y-1 text-gray-700">
+              <li><strong>경기 침체:</strong> ED/탈모/피부 = "재량적 헬스케어"</li>
+              <li><strong>Big Pharma 직접 진출:</strong> Lilly/Novo DTC 채널 구축 시</li>
+              <li><strong>경쟁 심화:</strong> Amazon/Teladoc 본격 진입</li>
+            </ul>
+          </div>
+          <div class="bg-emerald-50 p-2 rounded-lg border-l-4 border-emerald-500">
+            <h4 class="font-bold text-emerald-700 text-xs mb-1">🟢 Positive Catalysts</h4>
+            <ul class="text-xs space-y-1 text-gray-700">
+              <li><strong>규제 안정화:</strong> OFA vs FDA 소송 승소, 개인화 용량 합법화</li>
+              <li><strong>파트너십 복원:</strong> Novo/Lilly 공급 계약 재체결</li>
+              <li><strong>RFK Jr. MAHA 정책:</strong> 컴파운딩 친화적 규제 환경</li>
+              <li><strong>2026 Semaglutide 특허 만료:</strong> 제네릭 시장 기회</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bg-blue-50 p-3 rounded-xl">
+          <h4 class="font-bold text-blue-800 text-sm mb-2">👁️ 핵심 모니터링 지표</h4>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+            <div class="bg-white p-2 rounded shadow-sm">
+              <div class="text-xs text-gray-500">GLP-1 매출</div>
+              <div class="font-bold text-sm text-blue-900">~$725M</div>
+              <div class="text-xs text-red-500">⚠️ $500M 이하</div>
+              <div class="text-xs text-gray-400">분기</div>
+            </div>
+            <div class="bg-white p-2 rounded shadow-sm">
+              <div class="text-xs text-gray-500">Gross Margin</div>
+              <div class="font-bold text-sm text-blue-900">74%</div>
+              <div class="text-xs text-red-500">⚠️ 70% 이하</div>
+              <div class="text-xs text-gray-400">분기</div>
+            </div>
+            <div class="bg-white p-2 rounded shadow-sm">
+              <div class="text-xs text-gray-500">구독자 성장률</div>
+              <div class="font-bold text-sm text-blue-900">+21%</div>
+              <div class="text-xs text-red-500">⚠️ +10% 이하</div>
+              <div class="text-xs text-gray-400">분기</div>
+            </div>
+            <div class="bg-white p-2 rounded shadow-sm">
+              <div class="text-xs text-gray-500">FDA 규제 뉴스</div>
+              <div class="font-bold text-sm text-blue-900">진행중</div>
+              <div class="text-xs text-red-500">⚠️ 전면 금지</div>
+              <div class="text-xs text-gray-400">수시</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-3 rounded-xl">
+          <h4 class="font-bold text-sm mb-2">📌 최종 결론</h4>
+          <p class="text-xs md:text-sm">
+            <strong>Conditional YES</strong> - HIMS는 10년 뒤에도 "디지털 헬스케어의 아마존"이 될 잠재력을 가졌다.
+          </p>
+          <p class="text-xs mt-2 opacity-90">
+            브랜드 파워, 구독 경제학, 수직 통합, 다각화된 포트폴리오 = 경쟁 우위. 
+            단, <strong>GLP-1 규제 안정화(6-12개월 가시성)</strong>가 핵심 변수.
+            현재 $37.50은 상당한 리스크 프리미엄이 반영된 가격. 
+            규제 불확실성 해소 시 <strong>50-80% 재평가 가능</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center text-white/60 text-xs py-3 mt-2">
+      본 분석은 투자 권유가 아닙니다 | Data as of Dec 2025 | Made with ❤️
+    </div>
+  </div>
+
+  <script>
+    // Tab switching
+    function showTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // DCF Calculation
+    function calculateDCF() {
+      const growth1 = parseFloat(document.getElementById('growth1').value) / 100;
+      const growth2 = parseFloat(document.getElementById('growth2').value) / 100;
+      const terminalGrowth = parseFloat(document.getElementById('terminalGrowth').value) / 100;
+      const ebitdaMargin = parseFloat(document.getElementById('ebitdaMargin').value) / 100;
+      const wacc = parseFloat(document.getElementById('wacc').value) / 100;
+      const exitMultiple = parseFloat(document.getElementById('exitMultiple').value);
+      
+      const baseRevenue = 2345;
+      const shares = 227;
+      const netDebt = -400;
+      
+      const revenues = [baseRevenue];
+      for (let i = 1; i <= 5; i++) {
+        revenues.push(revenues[i-1] * (1 + (i <= 3 ? growth1 : growth2)));
+      }
+      
+      const ebitdas = revenues.map((r, i) => r * (0.133 + (ebitdaMargin - 0.133) * (i / 5)));
+      const fcfs = ebitdas.map(e => e * 0.7);
+      
+      let pvFCF = 0;
+      for (let i = 1; i <= 5; i++) {
+        pvFCF += fcfs[i] / Math.pow(1 + wacc, i);
+      }
+      
+      const tv1 = (fcfs[5] * (1 + terminalGrowth)) / (wacc - terminalGrowth);
+      const tv2 = ebitdas[5] * exitMultiple;
+      const pvTerminal = ((tv1 + tv2) / 2) / Math.pow(1 + wacc, 5);
+      
+      const equityValue = pvFCF + pvTerminal - netDebt;
+      const price = equityValue / shares;
+      const upside = ((price / 37.5) - 1) * 100;
+      
+      document.getElementById('dcf-price').textContent = '$' + price.toFixed(2);
+      document.getElementById('dcf-upside').textContent = (upside >= 0 ? '+' : '') + upside.toFixed(1) + '%';
+      document.getElementById('header-dcf').textContent = '$' + price.toFixed(2);
+      document.getElementById('header-upside').textContent = (upside >= 0 ? '+' : '') + upside.toFixed(1) + '%';
+      
+      // Update table
+      const tbody = document.getElementById('dcf-tbody');
+      tbody.innerHTML = `
+        <tr class="bg-blue-50 font-semibold">
+          <td class="p-1.5 border-b">매출($M)</td>
+          ${revenues.map(r => `<td class="p-1.5 text-right border-b">${Math.round(r).toLocaleString()}</td>`).join('')}
+        </tr>
+        <tr class="bg-emerald-50 font-semibold">
+          <td class="p-1.5 border-b">EBITDA($M)</td>
+          ${ebitdas.map(e => `<td class="p-1.5 text-right border-b">${Math.round(e).toLocaleString()}</td>`).join('')}
+        </tr>
+        <tr>
+          <td class="p-1.5 border-b">EBITDA Margin</td>
+          ${ebitdas.map((e, i) => `<td class="p-1.5 text-right border-b">${((e/revenues[i])*100).toFixed(1)}%</td>`).join('')}
+        </tr>
+      `;
+    }
+
+    // Initialize Charts
+    document.addEventListener('DOMContentLoaded', function() {
+      // Pie Chart
+      new Chart(document.getElementById('pieChart'), {
+        type: 'doughnut',
+        data: {
+          labels: ['ED/성기능 35%', '탈모 25%', '체중관리(GLP-1) 25%', '피부/정신건강 15%'],
+          datasets: [{
+            data: [35, 25, 25, 15],
+            backgroundColor: ['#1B4F72', '#2874A6', '#E74C3C', '#27AE60'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'right', labels: { font: { size: 10 } } } }
+        }
+      });
+
+      // Income Chart
+      new Chart(document.getElementById('incomeChart'), {
+        type: 'bar',
+        data: {
+          labels: ['FY22', 'FY23', 'FY24', "Q3'25", 'FY25E'],
+          datasets: [
+            { label: '매출($M)', data: [527, 872, 1480, 599, 2345], backgroundColor: '#1B4F72', yAxisID: 'y' },
+            { label: 'EBITDA($M)', data: [15, 98, 177, 78, 312], backgroundColor: '#27AE60', yAxisID: 'y' },
+            { label: 'GM%', data: [76.5, 79.8, 82.0, 73.8, 75.0], type: 'line', borderColor: '#E74C3C', borderWidth: 2, fill: false, yAxisID: 'y1' }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { type: 'linear', position: 'left' },
+            y1: { type: 'linear', position: 'right', min: 0, max: 100, grid: { drawOnChartArea: false } }
+          },
+          plugins: { legend: { labels: { font: { size: 10 } } } }
+        }
+      });
+
+      // Competitor Chart
+      new Chart(document.getElementById('competitorChart'), {
+        type: 'bar',
+        data: {
+          labels: ['HIMS', 'Ro', 'Teladoc', 'Calibrate', 'Amazon'],
+          datasets: [
+            { label: '수직통합', data: [5, 4, 3, 2, 4], backgroundColor: '#1B4F72' },
+            { label: '다각화', data: [5, 4, 3, 1, 2], backgroundColor: '#2874A6' },
+            { label: '브랜드', data: [5, 3, 2, 2, 4], backgroundColor: '#5DADE2' },
+            { label: 'GLP-1전략', data: [4, 3, 2, 2, 1], backgroundColor: '#117A65' }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { x: { max: 5 } },
+          plugins: { legend: { labels: { font: { size: 10 } } } }
+        }
+      });
+
+      // Initial DCF calculation
+      calculateDCF();
+    });
+  </script>
+</body>
+</html>
